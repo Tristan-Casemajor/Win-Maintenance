@@ -1,0 +1,126 @@
+#: set win_color (0.002, 0.576, 0.799, 0.676)
+<Interface@BoxLayout>:
+    orientation: "vertical"
+    dism_layout: dism
+    sfc_layout: sfc
+    chkdsk_layout: chkdsk
+    start_button: start_button
+    restart_button: restart_button
+    HeadLayout:
+        size_hint: 1, 0.3
+    Button:
+        id: start_button
+        size_hint: 0.2, 0.12
+        pos_hint: {"center_x": 0.5}
+        # text: "Start"
+        # font_size: dp(20)
+        background_normal: ''
+        background_color: win_color
+        on_press: root.run_working_thread()
+
+        BoxLayout:
+            orientation: "horizontal"
+            pos: start_button.pos
+            size: start_button.size
+            Label:
+                size_hint: 0.1, 1
+            Label:
+                text: "Start"
+                font_size: dp(20)
+            Image:
+                size_hint: 0.3, 1
+                pos_hint: {"center_y":0.5}
+                source: "uac_banner.png"
+            Label:
+                size_hint: 0.1, 1
+
+    GridLayout:
+        cols: 2
+        size_hint: 0.7, 0.5
+        pos_hint: {"center_x": 0.5, "top": 1}
+        Label:
+            text: "DISM (system image check)"
+        BoxLayout:
+            id: dism
+        Label:
+            text: "SFC (repairing corrupted files)"
+        BoxLayout:
+            id: sfc
+        Label:
+            text: "Check Disk (disk repair)"
+        BoxLayout:
+            id: chkdsk
+
+    AnchorLayout:
+        size_hint: 1, 0.2
+        anchor_x: "center"
+        anchor_y: "center"
+        Button:
+            id: restart_button
+            size_hint: None, 0.55
+            width: dp(150)
+            pos_hint: {"center_x": 0.5, "center_y": 0.5}
+            background_normal: ''
+            background_color: 0.965, 0.745, 0.027, 1
+            disabled: True
+            opacity: 0
+            on_press: root.run_restart_thread()
+            BoxLayout:
+                orientation: "horizontal"
+                pos: restart_button.pos
+                size: restart_button.size
+                Label:
+                    size_hint: 0.1, 1
+                Label:
+                    text: "Restart"
+                    font_size: dp(20)
+                Image:
+                    size_hint: 0.3, 1
+                    pos_hint: {"center_y":0.5}
+                    source: "windows_update_logo.png"
+                Label:
+                    size_hint: 0.1, 1
+
+
+
+
+<HeadLayout@BoxLayout>:
+    canvas:
+        Color:
+            rgba: win_color
+        RoundedRectangle:
+            #: set spasing dp(30)
+            #: set rounded_radius dp(15)
+            pos: self.pos[0]+spasing/2, self.pos[1]+spasing/2
+            size: self.width-spasing, self.height-spasing
+
+            radius: [(rounded_radius, rounded_radius)for i in range(4)] # do not change the range
+    Label:
+        text_size: self.size
+        halign: "center"
+        pos_hint: {"center_y": 0.8}
+        text: "Windows Maintenance"
+        font_size: dp(40)
+    Image:
+        size_hint: 0.1, 0.7
+        pos_hint: {"center_y": 0.5}
+        source: "windows_logo.png"
+    Label:
+        size_hint: 0.2, 1
+
+<CoverImage@CoverBehavior+Image>:
+    reference_size: self.texture_size
+
+
+MainLayout:
+    id: main_layout
+    CoverImage:
+        canvas:
+            Color:
+                rgba: 0, 0, 0, 0.3
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        source: "background.png"
+
+    Interface:
